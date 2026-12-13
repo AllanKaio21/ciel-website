@@ -1,9 +1,9 @@
-const crypto = require('crypto');
+import crypto from 'crypto';
 
 const STATE_KEY = 'ciel:now_playing_state';
 const ED25519_SPKI_PREFIX = '302a300506032b6570032100';
 
-const DEFAULT_STATE = {
+export const DEFAULT_STATE = {
   status: 'idle',
   track: null,
   updatedAt: null,
@@ -37,7 +37,7 @@ function setMemoryState(nextState) {
   return nextState;
 }
 
-async function getState() {
+export async function getState() {
   const redis = getRedisConfig();
   if (!redis) {
     return { state: getMemoryState(), storage: 'memory' };
@@ -66,7 +66,7 @@ async function getState() {
   }
 }
 
-async function setState(patchOrNext) {
+export async function setState(patchOrNext) {
   const { state: current } = await getState();
   const nextState =
     typeof patchOrNext === 'function'
@@ -98,7 +98,7 @@ async function setState(patchOrNext) {
   }
 }
 
-function verifyDiscordSignature(rawBody, signatureHex, timestamp, publicKeyHex) {
+export function verifyDiscordSignature(rawBody, signatureHex, timestamp, publicKeyHex) {
   try {
     if (
       typeof rawBody !== 'string' ||
@@ -131,7 +131,7 @@ function verifyDiscordSignature(rawBody, signatureHex, timestamp, publicKeyHex) 
   }
 }
 
-function timingSafeSecretEqual(provided, expected) {
+export function timingSafeSecretEqual(provided, expected) {
   if (typeof provided !== 'string' || typeof expected !== 'string' || !expected) {
     return false;
   }
@@ -142,38 +142,3 @@ function timingSafeSecretEqual(provided, expected) {
   }
   return crypto.timingSafeEqual(a, b);
 }
-
-async function readRawBody(req) {
-  if (typeof req.rawBody === 'string') {
-    return req.rawBody;
-  }
-  if (typeof req.body === 'string') {
-    return req.body;
-  }
-  if (Buffer.isBuffer(req.body)) {
-    return req.body.toString('utf8');
-  }
-  if (req && typeof req.on === 'function' && req.readable !== false) {
-    const chunks = [];
-    for await (const chunk of req) {
-      chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk)));
-    }
-    const raw = Buffer.concat(chunks).toString('utf8');
-    if (raw) {
-      return raw;
-    }
-  }
-  if (req.body && typeof req.body === 'object') {
-    return JSON.stringify(req.body);
-  }
-  return '';
-}
-
-module.exports = {
-  DEFAULT_STATE,
-  getState,
-  setState,
-  verifyDiscordSignature,
-  timingSafeSecretEqual,
-  readRawBody,
-};
