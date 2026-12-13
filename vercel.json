@@ -3,6 +3,10 @@
   "outputDirectory": "build",
   "rewrites": [
     {
+      "source": "/api/now-playing",
+      "destination": "/api/discord-webhook?view=now-playing"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

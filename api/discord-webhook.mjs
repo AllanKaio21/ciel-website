@@ -1,5 +1,6 @@
 import { getDiscordPublicKey, getWebhookSecret } from './_config.mjs';
 import {
+  getState,
   setState,
   timingSafeSecretEqual,
   verifyDiscordSignature,
@@ -70,6 +71,66 @@ function sanitizeTrackPayload(body) {
   };
 }
 
+function buildNowPlayingResponse(state, storage) {
+  const baseMeta = {
+    webhookConnected: Boolean(state.webhookConnected),
+    lastDiscordPingAt: state.lastDiscordPingAt || null,
+    lastDiscordEventAt: state.lastDiscordEventAt || null,
+    storage,
+  };
+
+  if (!state.track || state.status === 'idle') {
+    return {
+      live: false,
+      status: 'idle',
+      track: null,
+      ...baseMeta,
+    };
+  }
+
+  if (state.status === 'paused' || state.track.paused) {
+    return {
+      live: true,
+      status: 'paused',
+      track: {
+        ...state.track,
+        paused: true,
+      },
+      ...baseMeta,
+    };
+  }
+
+  const elapsedSinceUpdate = state.updatedAt
+    ? Math.max(0, Math.floor((Date.now() - state.updatedAt) / 1000))
+    : 0;
+  const computedTime = (state.track.currentTime || 0) + elapsedSinceUpdate;
+
+  if (state.track.duration > 0 && computedTime > state.track.duration + 30) {
+    return {
+      live: false,
+      status: 'idle',
+      track: null,
+      ...baseMeta,
+    };
+  }
+
+  const clampedTime =
+    state.track.duration > 0
+      ? Math.min(computedTime, state.track.duration)
+      : computedTime;
+
+  return {
+    live: true,
+    status: 'playing',
+    track: {
+      ...state.track,
+      paused: false,
+      currentTime: clampedTime,
+    },
+    ...baseMeta,
+  };
+}
+
 export async function OPTIONS() {
   return new Response(null, {
     status: 204,
@@ -77,7 +138,15 @@ export async function OPTIONS() {
   });
 }
 
-export async function GET() {
+export async function GET(request) {
+  const url = new URL(request?.url || 'http://localhost/api/discord-webhook', 'http://localhost');
+  const { state, storage } = await getState();
+  const nowPlaying = buildNowPlayingResponse(state, storage);
+
+  if (url.searchParams.get('view') === 'now-playing') {
+    return jsonResponse(nowPlaying, 200);
+  }
+
   return jsonResponse({
     ok: true,
     endpoint: '/api/discord-webhook',
@@ -86,6 +155,9 @@ export async function GET() {
       discordPublicKey: Boolean(getDiscordPublicKey()),
       webhookSecret: Boolean(getWebhookSecret()),
     },
+    storage,
+    live: nowPlaying.live,
+    status: nowPlaying.status,
   });
 }
 

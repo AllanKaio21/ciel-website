@@ -69,7 +69,7 @@ const DiscordPreview: React.FC = () => {
 
     const fetchNowPlaying = async () => {
       try {
-        const res = await fetch('/api/now-playing', { cache: 'no-store' });
+        const res = await fetch('/api/discord-webhook?view=now-playing', { cache: 'no-store' });
         if (!res.ok) {
           throw new Error(`HTTP ${res.status}`);
         }
