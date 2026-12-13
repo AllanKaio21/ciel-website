@@ -28,6 +28,9 @@ beforeEach(() => {
           live: false,
           status: 'idle',
           track: null,
+          lastTrack: null,
+          recentTracks: [],
+          lastInteraction: null,
           webhookConnected: false,
         }),
     } as unknown as Response)
@@ -50,6 +53,6 @@ test('renders Ciel landing page with navigation and primary CTA', async () => {
   expect(screen.getAllByText(/Adicionar ao Discord/i).length).toBeGreaterThan(0);
 
   expect(
-    await screen.findByText(/Nenhuma música tocando no momento/i)
+    await screen.findByText(/Pronto para receber músicas do Discord/i)
   ).toBeInTheDocument();
 });

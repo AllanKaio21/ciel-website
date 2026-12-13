@@ -71,11 +71,52 @@ function sanitizeTrackPayload(body) {
   };
 }
 
+function inferCommandFromTrack(body, track) {
+  if (typeof body.command === 'string' && body.command.trim()) {
+    return body.command.trim().slice(0, 40);
+  }
+  if (track.paused) {
+    return '/pause';
+  }
+  if (track.filter && track.filter !== 'off') {
+    return `/filter ${track.filter}`;
+  }
+  return '/play';
+}
+
+function updateRecentTracks(existing, track, now) {
+  const list = Array.isArray(existing) ? existing : [];
+  const entry = {
+    title: track.title,
+    artist: track.artist,
+    source: track.source,
+    requestedBy: track.requestedBy,
+    guildName: track.guildName,
+    filter: track.filter,
+    url: track.url,
+    playedAt: now,
+  };
+
+  if (
+    list.length > 0 &&
+    list[0].title === entry.title &&
+    list[0].requestedBy === entry.requestedBy
+  ) {
+    return [entry, ...list.slice(1)].slice(0, 3);
+  }
+
+  return [entry, ...list].slice(0, 3);
+}
+
 function buildNowPlayingResponse(state, storage) {
   const baseMeta = {
     webhookConnected: Boolean(state.webhookConnected),
     lastDiscordPingAt: state.lastDiscordPingAt || null,
     lastDiscordEventAt: state.lastDiscordEventAt || null,
+    lastTrack: state.lastTrack || null,
+    recentTracks: Array.isArray(state.recentTracks) ? state.recentTracks : [],
+    lastInteraction: state.lastInteraction || null,
+    updatedAt: state.updatedAt || null,
     storage,
   };
 
@@ -158,6 +199,8 @@ export async function GET(request) {
     storage,
     live: nowPlaying.live,
     status: nowPlaying.status,
+    lastTrack: nowPlaying.lastTrack,
+    lastInteraction: nowPlaying.lastInteraction,
   });
 }
 
@@ -240,26 +283,60 @@ export async function POST(request) {
     return jsonResponse({ error: 'Invalid JSON body' }, 400);
   }
 
+  const now = Date.now();
+
   if (
     body.status === 'idle' ||
     body.status === 'stopped' ||
     body.action === 'stop'
   ) {
-    const { storage } = await setState({
+    const { storage } = await setState((current) => ({
+      ...current,
       status: 'idle',
       track: null,
-      updatedAt: Date.now(),
-    });
+      updatedAt: now,
+      lastInteraction: {
+        command:
+          typeof body.command === 'string' && body.command.trim()
+            ? body.command.trim().slice(0, 40)
+            : '/stop',
+        user:
+          typeof body.requestedBy === 'string' && body.requestedBy.trim()
+            ? body.requestedBy.trim().slice(0, 80)
+            : current.lastInteraction?.user || 'Discord',
+        guildName:
+          typeof body.guildName === 'string' && body.guildName.trim()
+            ? body.guildName.trim().slice(0, 100)
+            : current.lastInteraction?.guildName || '',
+        title: current.track?.title || current.lastTrack?.title || '',
+        at: now,
+      },
+    }));
     return jsonResponse({ ok: true, status: 'idle', storage }, 200);
   }
 
   const track = sanitizeTrackPayload(body);
   const nextStatus = track.paused ? 'paused' : 'playing';
-  const { storage } = await setState({
+  const command = inferCommandFromTrack(body, track);
+
+  const { storage } = await setState((current) => ({
+    ...current,
     status: nextStatus,
     track,
-    updatedAt: Date.now(),
-  });
+    lastTrack: {
+      ...track,
+      playedAt: now,
+    },
+    recentTracks: updateRecentTracks(current.recentTracks, track, now),
+    lastInteraction: {
+      command,
+      user: track.requestedBy,
+      guildName: track.guildName,
+      title: track.title,
+      at: now,
+    },
+    updatedAt: now,
+  }));
 
   return jsonResponse(
     {

@@ -6,6 +6,9 @@ const ED25519_SPKI_PREFIX = '302a300506032b6570032100';
 export const DEFAULT_STATE = {
   status: 'idle',
   track: null,
+  lastTrack: null,
+  recentTracks: [],
+  lastInteraction: null,
   updatedAt: null,
   webhookConnected: false,
   lastDiscordPingAt: null,
