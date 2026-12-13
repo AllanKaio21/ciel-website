@@ -4,31 +4,33 @@ import chibiSlime from '../images/chibi_slime.png';
 
 const NotFound: React.FC = () => {
   return (
-    <div className="mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-24 text-center">
-      <img
-        src={chibiSlime}
-        alt="Ciel Slime"
-        className="h-44 w-44 object-contain drop-shadow-[0_12px_24px_rgba(56,189,248,0.2)] animate-float"
-      />
-      <span className="mt-4 font-mono text-xs font-bold uppercase tracking-widest text-rose-400">
-        Erro 404
+    <div className="mx-auto flex max-w-xl flex-col items-center justify-center px-4 py-24 text-center">
+      <div className="studio-recessed studio-hairline-grid flex h-44 w-44 items-center justify-center rounded-lg p-4">
+        <img
+          src={chibiSlime}
+          alt="Ciel Slime"
+          className="h-full w-full object-contain"
+        />
+      </div>
+      <span className="mt-5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-ciel-crimson">
+        ERRO 404
       </span>
-      <h1 className="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">
+      <h1 className="mt-2 font-display text-3xl font-bold text-[#F5F7FA] sm:text-4xl">
         Essa faixa não está na fila
       </h1>
-      <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+      <p className="mt-3 text-sm leading-relaxed text-[#A6B0C3] sm:text-base">
         A página que você tentou acessar não existe ou foi movida. Volte para o início ou confira a lista completa de comandos da Ciel.
       </p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <Link
           to="/"
-          className="rounded-xl bg-gradient-to-r from-ciel-indigo to-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-110"
+          className="rounded-md bg-ciel-crimson px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#d41414]"
         >
           Voltar ao Início
         </Link>
         <Link
           to="/comandos"
-          className="rounded-xl border border-white/15 bg-ciel-surface px-5 py-3 text-sm font-semibold text-slate-200 transition hover:bg-ciel-elevated"
+          className="rounded-md border border-white/20 bg-ciel-surface px-5 py-3 text-sm font-semibold text-[#F5F7FA] transition-colors hover:border-white/45"
         >
           Ver Comandos
         </Link>

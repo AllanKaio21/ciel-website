@@ -2,11 +2,35 @@ import React from 'react';
 import { render, screen, within } from '@testing-library/react';
 import App from './App';
 
+const originalFetch = global.fetch;
+
 beforeAll(() => {
   window.scrollTo = jest.fn();
 });
 
-test('renders Ciel landing page with navigation and primary CTA', () => {
+beforeEach(() => {
+  global.fetch = jest.fn(() =>
+    Promise.resolve({
+      ok: true,
+      headers: {
+        get: () => 'application/json',
+      },
+      json: () =>
+        Promise.resolve({
+          live: false,
+          status: 'idle',
+          track: null,
+          webhookConnected: false,
+        }),
+    } as unknown as Response)
+  );
+});
+
+afterEach(() => {
+  global.fetch = originalFetch;
+});
+
+test('renders Ciel landing page with navigation and primary CTA', async () => {
   render(<App />);
 
   const nav = screen.getByRole('navigation', { name: /Navegação principal/i });
@@ -16,4 +40,8 @@ test('renders Ciel landing page with navigation and primary CTA', () => {
   expect(within(nav).getByRole('link', { name: /Comandos/i })).toBeInTheDocument();
   expect(within(nav).getByRole('link', { name: /Sobre/i })).toBeInTheDocument();
   expect(screen.getAllByText(/Adicionar ao Discord/i).length).toBeGreaterThan(0);
+
+  expect(
+    await screen.findByText(/Nenhuma música tocando no momento/i)
+  ).toBeInTheDocument();
 });

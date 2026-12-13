@@ -5,64 +5,63 @@ import { DiscordIcon, ExternalLinkIcon, GitHubIcon, LinkedInIcon, MailIcon } fro
 
 const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-sky-300/10 bg-ciel-bg/95">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+    <footer className="border-t border-white/[0.08] bg-ciel-bg">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand */}
-          <div className="space-y-4">
+          <div className="space-y-4 md:col-span-5">
             <Link to="/" className="inline-flex items-center gap-3">
               <img
                 src="/images/ciel.ico"
                 alt="Logo Ciel"
-                className="h-9 w-9 rounded-full border border-sky-400/30"
+                className="h-8 w-8 rounded-full border border-white/20"
               />
-              <span className="font-display text-lg font-extrabold text-slate-50">
-                Ciel
+              <span className="font-display text-base font-bold tracking-tight text-[#F5F7FA]">
+                CIEL
               </span>
             </Link>
-            <p className="max-w-sm text-sm leading-relaxed text-slate-400">
-              Bot de música para Discord desenvolvido em Node.js com{' '}
-              <span className="text-slate-300">discord.js v14</span> e{' '}
-              <span className="text-slate-300">DisTube v5</span>. Som estável, comandos slash intuitivos e filtros em tempo real.
+            <p className="max-w-sm text-sm leading-relaxed text-[#A6B0C3]">
+              Bot de música para Discord em Node.js com{' '}
+              <code className="text-xs text-ciel-sky">discord.js v14</code> e{' '}
+              <code className="text-xs text-ciel-sky">DisTube v5</code>. Streaming multi-fonte, 22 comandos slash e filtros de áudio em tempo real.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>22 Comandos Slash • YouTube, Spotify & SoundCloud</span>
-            </div>
+            <p className="font-mono text-xs text-[#647087]">
+              SYS.SPEC — NODE 22.22+ / FFMPEG / YT-DLP
+            </p>
           </div>
 
           {/* Navigation */}
-          <div className="space-y-4">
-            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-slate-200">
+          <div className="space-y-4 md:col-span-3">
+            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#647087]">
               Navegação
             </h2>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link to="/" className="text-slate-400 transition-colors hover:text-sky-300">
+                <Link to="/" className="text-[#A6B0C3] transition-colors hover:text-[#F5F7FA]">
                   Início
                 </Link>
               </li>
               <li>
-                <Link to="/recursos" className="text-slate-400 transition-colors hover:text-sky-300">
+                <Link to="/recursos" className="text-[#A6B0C3] transition-colors hover:text-[#F5F7FA]">
                   Recursos & Filtros
                 </Link>
               </li>
               <li>
-                <Link to="/comandos" className="text-slate-400 transition-colors hover:text-sky-300">
-                  Lista de Comandos
+                <Link to="/comandos" className="text-[#A6B0C3] transition-colors hover:text-[#F5F7FA]">
+                  Referência de Comandos
                 </Link>
               </li>
               <li>
-                <Link to="/sobre" className="text-slate-400 transition-colors hover:text-sky-300">
+                <Link to="/sobre" className="text-[#A6B0C3] transition-colors hover:text-[#F5F7FA]">
                   Sobre & Auto-Hospedagem
                 </Link>
               </li>
-              <li>
+              <li className="pt-1">
                 <a
                   href={BOT_LINKS.invite}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-sky-400 transition-colors hover:text-sky-300"
+                  className="inline-flex items-center gap-1.5 font-medium text-ciel-sky transition-colors hover:text-white"
                 >
                   <DiscordIcon className="h-4 w-4" />
                   <span>Convidar para o Servidor</span>
@@ -73,20 +72,20 @@ const Footer: React.FC = () => {
           </div>
 
           {/* Contact */}
-          <div className="space-y-4">
-            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-slate-200">
-              Contato & Desenvolvedor
+          <div className="space-y-4 md:col-span-4">
+            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#647087]">
+              Contato
             </h2>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-3 text-sm">
               <li>
                 <a
                   href={BOT_LINKS.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-slate-400 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-2.5 text-[#A6B0C3] transition-colors hover:text-[#F5F7FA]"
                 >
-                  <GitHubIcon className="h-4 w-4 text-slate-300" />
-                  <span>GitHub • AllanKaio21</span>
+                  <GitHubIcon className="h-4 w-4 text-[#647087]" />
+                  <span>GitHub — AllanKaio21</span>
                 </a>
               </li>
               <li>
@@ -94,18 +93,18 @@ const Footer: React.FC = () => {
                   href={BOT_LINKS.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-slate-400 transition-colors hover:text-sky-300"
+                  className="inline-flex items-center gap-2.5 text-[#A6B0C3] transition-colors hover:text-[#F5F7FA]"
                 >
-                  <LinkedInIcon className="h-4 w-4 text-sky-400" />
-                  <span>LinkedIn • AllanKaio21</span>
+                  <LinkedInIcon className="h-4 w-4 text-[#647087]" />
+                  <span>LinkedIn — AllanKaio21</span>
                 </a>
               </li>
               <li>
                 <a
                   href={BOT_LINKS.email}
-                  className="inline-flex items-center gap-2.5 text-slate-400 transition-colors hover:text-rose-300"
+                  className="inline-flex items-center gap-2.5 text-[#A6B0C3] transition-colors hover:text-[#F5F7FA]"
                 >
-                  <MailIcon className="h-4 w-4 text-rose-400" />
+                  <MailIcon className="h-4 w-4 text-[#647087]" />
                   <span>{BOT_LINKS.emailDisplay}</span>
                 </a>
               </li>
@@ -113,10 +112,10 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} Ciel Music Bot. Feito para comunidades no Discord.</p>
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/[0.06] pt-6 font-mono text-xs text-[#647087] sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} CIEL MUSIC BOT</p>
           <p>
-            Kral • Node.js & DisTube v5
+            EMBED ACCENT <span className="text-ciel-crimson">#EB1616</span> • DISCORD SLASH COMMANDS
           </p>
         </div>
       </div>

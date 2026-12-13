@@ -4,7 +4,7 @@ import {
   CommandCategory,
   COMMANDS,
 } from '../data/botData';
-import { CheckIcon, CopyIcon, SearchIcon, TerminalIcon } from '../components/Icons';
+import { CheckIcon, CopyIcon, SearchIcon } from '../components/Icons';
 
 type FilterTab = 'all' | CommandCategory;
 
@@ -59,42 +59,52 @@ const Commands: React.FC = () => {
   };
 
   return (
-    <div className="relative overflow-hidden py-14 sm:py-20">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/2 h-80 w-[760px] -translate-x-1/2 rounded-full bg-gradient-to-r from-ciel-indigo/20 via-sky-500/15 to-ciel-crimson/10 blur-3xl"
-      />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
-        {/* Header */}
-        <div className="mx-auto max-w-3xl text-center space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-3.5 py-1 text-xs font-semibold text-sky-300">
-            <TerminalIcon className="h-3.5 w-3.5" />
-            <span>{COMMANDS.length} Comandos Slash Nativos</span>
+    <div className="bg-ciel-bg">
+      {/* Flush-left Editorial Header */}
+      <section className="studio-hairline-grid border-b border-white/[0.08] py-14 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 text-left sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <span className="h-[2px] w-4 bg-ciel-crimson" aria-hidden="true" />
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#A6B0C3]">
+                02 — REFERÊNCIA DE COMANDOS
+              </span>
+            </div>
+            <span className="font-mono text-xs text-[#647087]">
+              {COMMANDS.length} COMANDOS SLASH NATIVOS
+            </span>
           </div>
-          <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Central de Comandos da Ciel
+
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F5F7FA] sm:text-5xl">
+            Central de Comandos{' '}
+            <span className="font-serif font-normal italic text-ciel-sky">
+              da Ciel
+            </span>
           </h1>
-          <p className="text-base text-slate-300 sm:text-lg">
-            Pesquise por nome, filtro ou função e clique em qualquer comando para copiar direto para o Discord.
+          <p className="mt-3 max-w-2xl text-base text-[#A6B0C3]">
+            Pesquise por nome, filtro ou categoria e copie a sintaxe pronta para usar no Discord.
           </p>
         </div>
+      </section>
 
-        {/* Search & Category Tabs */}
-        <div className="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
-          <div className="relative">
-            <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-            <input
-              type="search"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Buscar comando, filtro ou recurso (ex: play, bassboost, spotify, loop)..."
-              aria-label="Buscar comandos"
-              className="w-full rounded-xl border border-white/10 bg-ciel-bg/90 py-3 pl-11 pr-4 text-sm text-slate-100 placeholder-slate-500 focus:border-sky-400/50 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
-            />
+      <div className="mx-auto max-w-7xl space-y-8 px-4 py-12 sm:px-6 lg:px-8">
+        {/* Search & Sharp Bottom-Bordered Category Tabs */}
+        <div className="studio-panel rounded-lg">
+          <div className="border-b border-white/[0.08] p-4 sm:p-5">
+            <div className="relative">
+              <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#647087]" />
+              <input
+                type="search"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Buscar comando, filtro ou recurso (ex: play, bassboost, spotify, loop)..."
+                aria-label="Buscar comandos"
+                className="w-full rounded border border-white/10 bg-ciel-recessed py-2.5 pl-10 pr-4 font-mono text-sm text-[#F5F7FA] placeholder-[#647087] focus:border-ciel-sky/60 focus:outline-none"
+              />
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-6 border-b border-white/[0.08] px-4 sm:px-5">
             {CATEGORY_TABS.map((tab) => {
               const active = activeCategory === tab;
               return (
@@ -102,107 +112,111 @@ const Commands: React.FC = () => {
                   key={tab}
                   type="button"
                   onClick={() => setActiveCategory(tab)}
-                  className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-                    active
-                      ? 'bg-gradient-to-r from-ciel-indigo to-sky-500 text-white shadow-md shadow-sky-500/20'
-                      : 'border border-white/10 bg-ciel-bg/60 text-slate-300 hover:border-white/20 hover:text-white'
+                  className={`relative flex items-center gap-2 py-3.5 text-xs font-semibold uppercase tracking-wider transition-colors ${
+                    active ? 'text-[#F5F7FA]' : 'text-[#647087] hover:text-[#A6B0C3]'
                   }`}
                 >
                   <span>{CATEGORY_META[tab].label}</span>
-                  <span
-                    className={`rounded-md px-1.5 py-0.5 font-mono text-[11px] ${
-                      active ? 'bg-white/20 text-white' : 'bg-white/5 text-slate-400'
-                    }`}
-                  >
-                    {counts[tab]}
+                  <span className="font-mono text-[11px] text-ciel-sky">
+                    {String(counts[tab]).padStart(2, '0')}
                   </span>
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-[2px] bg-ciel-crimson"
+                    />
+                  )}
                 </button>
               );
             })}
           </div>
 
-          <p className="text-left text-xs text-slate-400">
+          <div className="bg-ciel-recessed px-4 py-2.5 text-left font-mono text-xs text-[#647087] sm:px-5">
             {CATEGORY_META[activeCategory].description}
-          </p>
+          </div>
         </div>
 
-        {/* Commands Grid */}
+        {/* Architectural Command Ledger */}
         {filteredCommands.length > 0 ? (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="divide-y divide-white/[0.08] border border-white/[0.08] bg-ciel-surface/50">
             {filteredCommands.map((cmd) => {
               const isCopied = copiedName === cmd.name;
               return (
                 <article
                   key={cmd.name}
-                  className="glass-card glass-card-hover flex flex-col justify-between rounded-2xl p-5 text-left"
+                  className="grid grid-cols-1 items-start gap-4 p-5 text-left transition-colors hover:bg-ciel-surface md:grid-cols-12 md:items-center md:gap-6 sm:px-6"
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <code className="rounded-lg border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono text-sm font-bold text-sky-300">
-                          /{cmd.name}
-                        </code>
-                        <span className="rounded-md bg-white/5 px-2 py-0.5 text-[11px] font-medium text-slate-400">
-                          {CATEGORY_META[cmd.category].label}
-                        </span>
-                        {cmd.badge && (
-                          <span className="rounded-md border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[11px] font-semibold text-rose-300">
-                            {cmd.badge}
-                          </span>
-                        )}
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(cmd.name)}
-                        aria-label={`Copiar comando /${cmd.name}`}
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-ciel-bg/80 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-sky-400/40 hover:text-white"
-                      >
-                        {isCopied ? (
-                          <>
-                            <CheckIcon className="h-3.5 w-3.5 text-emerald-400" />
-                            <span className="text-emerald-300">Copiado!</span>
-                          </>
-                        ) : (
-                          <>
-                            <CopyIcon className="h-3.5 w-3.5" />
-                            <span>Copiar</span>
-                          </>
-                        )}
-                      </button>
+                  {/* Command & Usage */}
+                  <div className="space-y-1.5 md:col-span-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <code className="font-mono text-base font-bold text-ciel-sky">
+                        /{cmd.name}
+                      </code>
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#647087]">
+                        {CATEGORY_META[cmd.category].label}
+                      </span>
                     </div>
-
-                    <p className="mt-3 font-mono text-xs text-slate-400">
-                      Uso: <span className="text-slate-200">{cmd.usage}</span>
-                    </p>
-
-                    <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                      {cmd.description}
+                    <p className="font-mono text-xs text-[#A6B0C3]">
+                      {cmd.usage}
                     </p>
                   </div>
 
-                  {cmd.options && cmd.options.length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-1.5 border-t border-white/10 pt-3">
-                      {cmd.options.map((option) => (
-                        <span
-                          key={option}
-                          className="rounded-md border border-white/10 bg-ciel-bg/70 px-2 py-0.5 font-mono text-[11px] text-slate-300"
-                        >
-                          {option}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                  {/* Description, Flags & Options */}
+                  <div className="space-y-2.5 md:col-span-6">
+                    <p className="text-sm leading-relaxed text-[#F5F7FA]/90">
+                      {cmd.description}
+                    </p>
+
+                    {(cmd.badge || (cmd.options && cmd.options.length > 0)) && (
+                      <div className="flex flex-wrap items-center gap-2">
+                        {cmd.badge && (
+                          <span className="border-l-2 border-l-ciel-crimson bg-ciel-recessed px-2 py-0.5 font-mono text-[11px] font-medium text-[#F5F7FA]">
+                            {cmd.badge}
+                          </span>
+                        )}
+                        {cmd.options?.map((option) => (
+                          <span
+                            key={option}
+                            className="rounded border border-white/10 bg-ciel-recessed px-2 py-0.5 font-mono text-[11px] text-[#A6B0C3]"
+                          >
+                            {option}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Copy Action */}
+                  <div className="flex md:col-span-2 md:justify-end">
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(cmd.name)}
+                      aria-label={`Copiar comando /${cmd.name}`}
+                      className="inline-flex items-center gap-1.5 rounded border border-white/15 bg-ciel-recessed px-3 py-1.5 font-mono text-xs text-[#A6B0C3] transition-colors hover:border-ciel-sky/60 hover:text-white"
+                    >
+                      {isCopied ? (
+                        <>
+                          <CheckIcon className="h-3.5 w-3.5 text-emerald-400" />
+                          <span className="text-emerald-300">Copiado</span>
+                        </>
+                      ) : (
+                        <>
+                          <CopyIcon className="h-3.5 w-3.5" />
+                          <span>Copiar</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </article>
               );
             })}
           </div>
         ) : (
-          <div className="glass-card rounded-2xl p-10 text-center space-y-4">
-            <p className="font-display text-lg font-bold text-white">
-              Nenhum comando encontrado para "{searchTerm}"
+          <div className="studio-panel rounded-lg p-10 text-center space-y-4">
+            <p className="font-display text-lg font-bold text-[#F5F7FA]">
+              Nenhum comando encontrado para &ldquo;{searchTerm}&rdquo;
             </p>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-[#A6B0C3]">
               Tente outro termo ou limpe os filtros para visualizar todos os 22 comandos.
             </p>
             <button
@@ -211,7 +225,7 @@ const Commands: React.FC = () => {
                 setSearchTerm('');
                 setActiveCategory('all');
               }}
-              className="inline-flex items-center rounded-xl bg-sky-500/20 px-4 py-2 text-sm font-semibold text-sky-300 transition hover:bg-sky-500/30"
+              className="inline-flex items-center rounded border border-white/20 bg-ciel-recessed px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-ciel-sky transition-colors hover:border-ciel-sky"
             >
               Limpar filtros
             </button>
