@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import bannerImg from '../images/banner.png';
 import chibiHappy from '../images/chibi_happy.png';
+import BannerMedia from '../components/BannerMedia';
 import DiscordPreview from '../components/DiscordPreview';
 import {
   AUDIO_FILTERS,
@@ -97,25 +97,9 @@ const Home: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Column: Clean Artwork Plate + Discord Embed Console */}
+            {/* Right Column: Animated Artwork Plate + Discord Embed Console */}
             <div className="space-y-5 lg:col-span-6">
-              <figure className="studio-panel overflow-hidden rounded-lg">
-                <img
-                  src={bannerImg}
-                  alt="Arte oficial do bot de música Ciel"
-                  className="h-48 w-full object-cover object-center sm:h-56"
-                />
-                <figcaption className="flex items-center justify-between border-t border-white/[0.08] bg-ciel-recessed px-4 py-2.5 font-mono text-[11px] text-[#A6B0C3]">
-                  <span>CIEL / DISCORD MUSIC ENGINE</span>
-                  <Link
-                    to="/recursos"
-                    className="inline-flex items-center gap-1 text-ciel-sky transition-colors hover:text-white"
-                  >
-                    <span>Estúdio DSP</span>
-                    <ChevronRightIcon className="h-3.5 w-3.5" />
-                  </Link>
-                </figcaption>
-              </figure>
+              <BannerMedia />
 
               <DiscordPreview />
             </div>

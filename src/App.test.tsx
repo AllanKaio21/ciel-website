@@ -6,6 +6,14 @@ const originalFetch = global.fetch;
 
 beforeAll(() => {
   window.scrollTo = jest.fn();
+  Object.defineProperty(HTMLMediaElement.prototype, 'play', {
+    configurable: true,
+    value: jest.fn(() => Promise.resolve()),
+  });
+  Object.defineProperty(HTMLMediaElement.prototype, 'pause', {
+    configurable: true,
+    value: jest.fn(),
+  });
 });
 
 beforeEach(() => {
