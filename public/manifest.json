@@ -1,6 +1,6 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Ciel",
+  "name": "Ciel — Bot de Música para Discord",
   "icons": [
     {
       "src": "./images/ciel.ico",
@@ -10,26 +10,26 @@
     {
       "src": "./images/banner.png",
       "sizes": "1920x768",
-      "type": "image/x-png"
+      "type": "image/png"
     },
     {
-      "src": "./images/chibi.png",
+      "src": "./images/chibi_slime.png",
       "sizes": "1000x750",
-      "type": "image/x-png"
+      "type": "image/png"
     },
     {
       "src": "./images/chibi_happy.png",
       "sizes": "1000x750",
-      "type": "image/x-png"
+      "type": "image/png"
     },
     {
       "src": "./images/chibi_standing.png",
       "sizes": "1000x750",
-      "type": "image/x-png"
+      "type": "image/png"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#070B14",
+  "background_color": "#070B14"
 }
