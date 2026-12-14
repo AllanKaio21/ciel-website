@@ -27,19 +27,19 @@ const Navbar: React.FC = () => {
           onClick={closeMenu}
           className="group flex items-center gap-3 rounded-md pr-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-ciel-sky"
         >
-          <div className="h-9 w-9 overflow-hidden rounded-full border border-white/20 bg-ciel-surface">
+          <div className="h-9 w-9 overflow-hidden rounded-full border border-ciel-indigo/50 bg-ciel-surface shadow-[0_0_12px_rgba(94,102,242,0.28)] transition-all duration-200 group-hover:border-ciel-sky/75 group-hover:shadow-[0_0_16px_rgba(92,200,255,0.4)]">
             <img
               src="/images/ciel.ico"
               alt="Avatar do bot Ciel"
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="flex items-baseline gap-2">
-            <span className="font-display text-lg font-bold tracking-tight text-[#F5F7FA]">
+          <div className="flex flex-col leading-none">
+            <span className="ciel-logo-text text-[1.7rem] sm:text-[1.85rem]">
               CIEL
             </span>
-            <span className="hidden font-mono text-[11px] text-[#647087] sm:inline">
-              / v5
+            <span className="mt-0.5 hidden font-brand text-[10px] font-bold uppercase tracking-[0.22em] text-[#8E99B8] transition-colors group-hover:text-ciel-sky/90 sm:inline">
+              Discord Music Bot
             </span>
           </div>
         </Link>

@@ -565,7 +565,7 @@ const DiscordPreview: React.FC = () => {
           <div className="mt-3 grid grid-cols-3 gap-2 border-t border-white/[0.06] pt-3">
             <div className="rounded border border-white/[0.06] bg-ciel-bg/70 px-2.5 py-1.5">
               <span className="block font-mono text-[10px] uppercase text-[#647087]">Volume</span>
-              <span className="font-mono text-xs font-semibold text-[#F5F7FA]">50%</span>
+              <span className="font-mono text-xs font-semibold text-[#F5F7FA]">80%</span>
             </div>
             <div className="rounded border border-white/[0.06] bg-ciel-bg/70 px-2.5 py-1.5">
               <span className="block font-mono text-[10px] uppercase text-[#647087]">Filtro</span>

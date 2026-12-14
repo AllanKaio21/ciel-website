@@ -7,7 +7,8 @@ import {
   CheckIcon,
   CopyIcon,
   DiscordIcon,
-  ServerIcon,
+  ExternalLinkIcon,
+  GitHubIcon,
   ShieldIcon,
   TerminalIcon,
 } from '../components/Icons';
@@ -130,7 +131,7 @@ const About: React.FC = () => {
                 Imune a bloqueios comuns
               </h2>
               <p className="text-base leading-relaxed text-[#A6B0C3]">
-                Um Slime não é considerado humano ou humanóide — sendo imune a efeitos que afetam apenas essas criaturas. Na engenharia da Ciel, isso se traduz em fallback automático para <code className="text-ciel-sky">yt-dlp</code> e suporte a cookies para seguir tocando mesmo em ambientes de VPS restritos.
+                Um Slime não é considerado humano ou humanoide — sendo imune a efeitos que afetam apenas essas criaturas. Na engenharia da Ciel, isso se traduz em fallback automático para <code className="text-ciel-sky">yt-dlp</code> e suporte a cookies para seguir tocando mesmo em ambientes de VPS restritos.
               </p>
             </div>
           </div>
@@ -225,33 +226,53 @@ const About: React.FC = () => {
               </div>
 
               <p className="text-xs leading-relaxed text-[#A6B0C3]">
-                Antes de iniciar, preencha seus tokens (<code className="text-[#F5F7FA]">TOKEN</code>,{' '}
-                <code className="text-[#F5F7FA]">clientId</code>,{' '}
-                <code className="text-[#F5F7FA]">spyId</code> /{' '}
-                <code className="text-[#F5F7FA]">spySecret</code>) em{' '}
-                <code className="text-ciel-sky">config/config.json</code>.
+                Configure suas variáveis de ambiente no arquivo{' '}
+                <code className="text-ciel-sky">.env</code> a partir do{' '}
+                <code className="text-[#F5F7FA]">.env.example</code>. Todos os detalhes de configuração e inicialização estão documentados no{' '}
+                <a
+                  href={BOT_LINKS.githubRepo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-ciel-sky underline decoration-ciel-sky/40 underline-offset-2 transition-colors hover:text-white"
+                >
+                  repositório oficial no GitHub
+                </a>
+                .
               </p>
             </div>
 
-            {/* Config & Cookies */}
-            <div className="studio-panel space-y-4 rounded-lg p-6 text-left lg:col-span-5">
-              <div className="flex items-center gap-2">
-                <ServerIcon className="h-4 w-4 text-ciel-crimson" />
-                <h3 className="font-display text-lg font-bold text-[#F5F7FA]">
-                  Padrões do config.json & VPS
-                </h3>
+            {/* GitHub Repository & Full Documentation */}
+            <div className="studio-panel flex flex-col justify-between space-y-5 rounded-lg p-6 text-left lg:col-span-5">
+              <div className="space-y-4">
+                <div className="flex items-center gap-2.5">
+                  <GitHubIcon className="h-5 w-5 text-ciel-sky" />
+                  <h3 className="font-display text-lg font-bold text-[#F5F7FA]">
+                    Documentação completa no GitHub
+                  </h3>
+                </div>
+
+                <p className="text-sm leading-relaxed text-[#A6B0C3]">
+                  Quer hospedar sua própria instância da Ciel? Acesse o repositório oficial no GitHub — lá você encontra o passo a passo completo de como inicializar, configurar o arquivo <code className="text-ciel-sky">.env</code>, rodar com Docker, usar cookies em VPS e tudo o mais.
+                </p>
+
+                <div className="flex items-start gap-2.5 rounded border border-white/10 bg-ciel-recessed p-3.5 text-xs text-[#A6B0C3]">
+                  <ShieldIcon className="mt-0.5 h-4 w-4 shrink-0 text-ciel-sky" />
+                  <span>
+                    Inclui instruções atualizadas para credenciais do Discord e Spotify, fallback do YouTube com <code className="text-ciel-sky">yt-dlp</code>, cookies em VPS e sincronização ao vivo com o site.
+                  </span>
+                </div>
               </div>
 
-              <pre className="overflow-x-auto rounded border border-white/[0.08] bg-ciel-bg p-4 font-mono text-xs leading-5 text-[#A6B0C3]">
-                <code>{SELF_HOST_GUIDES.configSample}</code>
-              </pre>
-
-              <div className="flex items-start gap-2.5 rounded border border-white/10 bg-ciel-recessed p-3.5 text-xs text-[#A6B0C3]">
-                <ShieldIcon className="mt-0.5 h-4 w-4 shrink-0 text-ciel-sky" />
-                <span>
-                  Em VPS ou datacenters, aponte <code className="text-ciel-sky">cookiesFile</code> para um JSON ou Netscape (<code className="text-ciel-sky">cookies.txt</code>) e ative <code className="text-ciel-sky">useCookiesFirst: true</code> contra verificações do YouTube.
-                </span>
-              </div>
+              <a
+                href={BOT_LINKS.githubRepo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-ciel-sky/40 bg-ciel-recessed px-4 py-3 font-mono text-xs font-semibold text-[#F5F7FA] transition-colors hover:border-ciel-sky hover:bg-ciel-elevated hover:text-ciel-sky"
+              >
+                <GitHubIcon className="h-4 w-4" />
+                <span>github.com/AllanKaio21/Ciel</span>
+                <ExternalLinkIcon className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
         </section>

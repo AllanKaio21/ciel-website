@@ -45,7 +45,7 @@ const QUEUE_HIGHLIGHTS = [
   {
     cmd: '/volume & /seek',
     title: 'Precisão de 0 a 100%',
-    desc: 'Volume inicial balanceado em 50% e controle exato por segundo com /seek.',
+    desc: 'Ajuste livre de volume de 0 a 100% e navegação exata por segundo com /seek.',
     icon: <VolumeIcon className="h-4 w-4 text-ciel-sky" />,
   },
 ];
@@ -292,20 +292,20 @@ const Features: React.FC = () => {
               Resiliência contra bloqueios do YouTube
             </h3>
             <p className="text-sm leading-relaxed text-[#A6B0C3]">
-              Com <code className="text-ciel-sky">youtubeStrategy: "auto"</code>, a Ciel prioriza <code className="text-ciel-sky">@distube/youtube</code> e executa fallback automático para o <code className="text-ciel-sky">yt-dlp</code> quando necessário. Em VPS, suporta cookies JSON ou Netscape (<code className="text-ciel-sky">cookies.txt</code>).
+              Com <code className="text-ciel-sky">YOUTUBE_STRATEGY=auto</code>, a Ciel prioriza <code className="text-ciel-sky">@distube/youtube</code> e executa fallback automático para o <code className="text-ciel-sky">yt-dlp</code> quando necessário. Em VPS, suporta cookies JSON ou Netscape (<code className="text-ciel-sky">cookies.txt</code>).
             </p>
           </div>
 
           <div className="space-y-4 p-6 text-left sm:p-8">
             <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-ciel-sky">
               <SearchIcon className="h-4 w-4" />
-              <span>SPOTIFY API & COOLDOWN</span>
+              <span>SPOTIFY API & PROTEÇÃO</span>
             </div>
             <h3 className="font-display text-xl font-bold text-[#F5F7FA]">
-              Busca integrada no Spotify & Cooldown justo
+              Busca integrada no Spotify & Controle de spam
             </h3>
             <p className="text-sm leading-relaxed text-[#A6B0C3]">
-              O comando <code className="text-ciel-sky">/search</code> consulta faixas e álbuns diretamente pela API do Spotify, enquanto o cooldown padrão de <strong className="text-[#F5F7FA]">5 segundos</strong> por servidor protege o player contra spam.
+              O comando <code className="text-ciel-sky">/search</code> consulta faixas e álbuns diretamente pela API do Spotify, enquanto o controle de cooldown por servidor mantém o player estável e protegido contra spam.
             </p>
             <div className="pt-1">
               <a

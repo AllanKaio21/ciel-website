@@ -93,7 +93,7 @@ const Home: React.FC = () => {
               </div>
 
               <div className="border-t border-white/[0.08] pt-5 font-mono text-xs text-[#647087]">
-                FALLBACK AUTOMÁTICO @DISTUBE/YOUTUBE → YT-DLP • VOLUME PADRÃO 50%
+                NODE.JS 22+ • FALLBACK AUTOMÁTICO @DISTUBE/YOUTUBE → YT-DLP
               </div>
             </div>
 
@@ -110,14 +110,17 @@ const Home: React.FC = () => {
       {/* 4-COLUMN ARCHITECTURAL SPEC LEDGER */}
       <section className="border-b border-white/[0.08] bg-ciel-surface/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 divide-x divide-y divide-white/[0.08] md:grid-cols-4 md:divide-y-0">
+          <div className="grid grid-cols-2 border-l border-white/[0.08] md:grid-cols-4">
             {BOT_STATS.map((stat, idx) => (
-              <div key={stat.label} className="px-4 py-6 text-left sm:px-6">
+              <div
+                key={stat.label}
+                className="border-r border-b border-white/[0.08] px-4 py-6 text-left sm:px-6 md:border-b-0"
+              >
                 <div className="font-mono text-[11px] uppercase tracking-widest text-[#647087]">
                   0{idx + 1} / SPEC
                 </div>
                 <div className="mt-1 font-display text-3xl font-bold tracking-tight text-[#F5F7FA]">
-                  {stat.value.padStart(2, '0')}
+                  {/^\d+$/.test(stat.value) ? stat.value.padStart(2, '0') : stat.value}
                 </div>
                 <div className="mt-0.5 text-xs font-medium text-[#A6B0C3]">
                   {stat.label}
@@ -148,9 +151,12 @@ const Home: React.FC = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 divide-y divide-white/[0.08] border border-white/[0.08] bg-ciel-surface sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+          <div className="grid grid-cols-1 border-t border-l border-white/[0.08] bg-ciel-surface sm:grid-cols-2 lg:grid-cols-4">
             {MEDIA_SOURCES.map((source) => (
-              <div key={source.id} className="flex items-start gap-3.5 p-5 text-left">
+              <div
+                key={source.id}
+                className="flex items-start gap-3.5 border-r border-b border-white/[0.08] p-5 text-left"
+              >
                 <div className="mt-0.5 shrink-0">{SOURCE_ICONS[source.id]}</div>
                 <div className="min-w-0">
                   <h3 className="font-display text-sm font-bold text-[#F5F7FA]">

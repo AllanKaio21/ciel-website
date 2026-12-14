@@ -10,15 +10,20 @@ const Footer: React.FC = () => {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand */}
           <div className="space-y-4 md:col-span-5">
-            <Link to="/" className="inline-flex items-center gap-3">
-              <img
-                src="/images/ciel.ico"
-                alt="Logo Ciel"
-                className="h-8 w-8 rounded-full border border-white/20"
-              />
-              <span className="font-display text-base font-bold tracking-tight text-[#F5F7FA]">
-                CIEL
-              </span>
+            <Link to="/" className="group inline-flex items-center gap-3">
+              <div className="h-9 w-9 overflow-hidden rounded-full border border-ciel-indigo/50 bg-ciel-surface shadow-[0_0_12px_rgba(94,102,242,0.25)] transition-all duration-200 group-hover:border-ciel-sky/75">
+                <img
+                  src="/images/ciel.ico"
+                  alt="Logo Ciel"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="flex flex-col leading-none">
+                <span className="ciel-logo-text text-[1.6rem]">CIEL</span>
+                <span className="mt-0.5 font-brand text-[10px] font-bold uppercase tracking-[0.22em] text-[#8E99B8]">
+                  Discord Music Bot
+                </span>
+              </div>
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-[#A6B0C3]">
               Bot de música para Discord em Node.js com{' '}
@@ -79,13 +84,13 @@ const Footer: React.FC = () => {
             <ul className="space-y-3 text-sm">
               <li>
                 <a
-                  href={BOT_LINKS.github}
+                  href={BOT_LINKS.githubRepo}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 text-[#A6B0C3] transition-colors hover:text-[#F5F7FA]"
                 >
                   <GitHubIcon className="h-4 w-4 text-[#647087]" />
-                  <span>GitHub — AllanKaio21</span>
+                  <span>GitHub — Repositório Ciel</span>
                 </a>
               </li>
               <li>
@@ -114,9 +119,7 @@ const Footer: React.FC = () => {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/[0.06] pt-6 font-mono text-xs text-[#647087] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} CIEL MUSIC BOT</p>
-          <p>
-            EMBED ACCENT <span className="text-ciel-crimson">#EB1616</span> • DISCORD SLASH COMMANDS
-          </p>
+          <p>NODE.JS • DISCORD.JS V14 • DISTUBE V5</p>
         </div>
       </div>
     </footer>

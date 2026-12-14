@@ -6,6 +6,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
+        brand: ['"Saira Condensed"', '"Chakra Petch"', 'system-ui', 'sans-serif'],
         display: ['"DM Sans"', 'system-ui', 'sans-serif'],
         serif: ['"Instrument Serif"', 'Georgia', 'serif'],
         sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
@@ -19,6 +20,7 @@ module.exports = {
           elevated: '#161B29',
           line: '#1E2538',
           sky: '#5CC8FF',
+          indigo: '#5E66F2',
           crimson: '#EB1616',
         },
       },

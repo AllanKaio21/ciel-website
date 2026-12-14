@@ -38,6 +38,7 @@ export const BOT_LINKS = {
   invite:
     'https://discord.com/oauth2/authorize?client_id=1090405627425198140&permissions=8&scope=applications.commands%20bot',
   github: 'https://github.com/AllanKaio21',
+  githubRepo: 'https://github.com/AllanKaio21/Ciel',
   linkedin: 'https://www.linkedin.com/in/allankaio21',
   email: 'mailto:AllanKaio276@gmail.com',
   emailDisplay: 'AllanKaio276@gmail.com',
@@ -47,7 +48,7 @@ export const BOT_STATS = [
   { value: '22', label: 'Comandos Slash' },
   { value: '7', label: 'Filtros de Áudio' },
   { value: '4', label: 'Fontes de Mídia' },
-  { value: '50%', label: 'Volume Padrão' },
+  { value: 'v5', label: 'Motor DisTube' },
 ];
 
 export const CATEGORY_META: Record<
@@ -195,7 +196,7 @@ export const COMMANDS: BotCommand[] = [
     name: 'volume',
     usage: '/volume <0–100>',
     description:
-      'Ajusta o volume da reprodução entre 0 e 100 (padrão inicial de 50%).',
+      'Ajusta o volume da reprodução entre 0 e 100 em tempo real.',
     category: 'audio',
   },
   {
@@ -395,7 +396,7 @@ export const FEATURES: FeatureItem[] = [
     id: 'slash',
     title: '22 Comandos Slash Nativos',
     description:
-      'Autocompletar direto no Discord com embeds organizados (#EB1616) e cooldown configurável por servidor.',
+      'Autocompletar direto no Discord com embeds organizados, respostas rápidas e interface intuitiva.',
     tag: 'discord.js v14',
   },
   {
@@ -415,14 +416,6 @@ export const TECH_STACK = [
 ];
 
 export const SELF_HOST_GUIDES = {
-  local: `npm install\nnpm start`,
-  docker: `docker build -t ciel .\ndocker run -d --name ciel ciel`,
-  configSample: `{
-  "prefix": "/",
-  "embedColor": "#eb1616",
-  "cooldownSeconds": 5,
-  "defaultVolume": 50,
-  "youtubeStrategy": "auto",
-  "useCookiesFirst": false
-}`,
+  local: `npm install\ncp .env.example .env\nnpm start`,
+  docker: `docker build -t ciel .\ndocker run -d --name ciel --env-file .env ciel`,
 };
